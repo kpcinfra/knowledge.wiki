@@ -150,3 +150,28 @@ sudo chmod 400 /etc/mongodb/keyfile
 sudo systemctl enable mongod
 sudo systemctl start mongod
 ```
+
+### Go to mongodb-1
+```bash
+mongo
+```
+
+### Initial Replica Set
+```bash
+rs.initiate({
+   _id : "rs0",
+   members: [ { _id : 0, host : "10.20.0.17:27017" } ]
+})
+```
+
+### Authentication
+```bash
+use admin
+db.createUser(
+  {
+    user: "admin",
+    pwd: "kpc2018",
+    roles: [ { role: "root", db: "admin" } ]
+  }
+)
+```
