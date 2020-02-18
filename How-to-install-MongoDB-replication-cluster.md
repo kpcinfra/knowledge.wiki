@@ -49,3 +49,19 @@ hard nofile 64000
 soft nproc 32000
 hard nproc 32000
 ```
+
+### Disable Transparent Huge Pages
+```bash
+#sudo apt install sysfsutils
+#echo "kernel/mm/transparent_hugepage/enabled = never" | sudo tee -a /etc/sysfs.conf
+#echo "kernel/mm/transparent_hugepage/defrag = never" | sudo tee -a /etc/sysfs.conf
+```
+Reboot your machine
+
+# Installation MongoDB
+### Update and Install software
+```bash
+sudo apt update -y
+sudo apt install -y mongodb-org
+```
+
