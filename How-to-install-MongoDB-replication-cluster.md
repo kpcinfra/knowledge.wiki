@@ -23,3 +23,17 @@ sudo mkdir -p /var/lib/mongodb
 echo "/dev/sdb /var/lib/mongodb  xfs defaults,noatime  0 0" | sudo tee -a /etc/fstab
 sudo mount -a
 ```
+
+### Sync time by NTP
+```bash
+sudo apt-get update -y
+sudo apt install ntp
+sudo systemctl enable ntp
+sudo systemctl start ntp
+```
+
+## Optimization
+### Turn off “Core dump”
+```bash
+sudo sed -i 's/enabled=1/enabled=0/g' /etc/default/apport
+```
