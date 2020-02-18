@@ -118,4 +118,5 @@ replication:
 # ...snipped...
 ```
 
-
+### Restart service
+> sudo systemctl restart mongod
