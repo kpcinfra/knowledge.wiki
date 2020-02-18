@@ -6,7 +6,7 @@
    lsblk
    ```
 # Pre-install MongoDB
-## Import the public key used by the package management system
+### Import the public key used by the package management system
    ```bash
    wget -qO - https://www.mongodb.org/static/pgp/server-4.2.asc | sudo apt-key add –
    ```
