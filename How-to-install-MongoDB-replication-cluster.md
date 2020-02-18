@@ -65,3 +65,29 @@ sudo apt update -y
 sudo apt install -y mongodb-org
 ```
 
+### Change owner for MongoDB data directory
+```bash
+sudo chown mongodb:mongodb -R /var/lib/mongodb
+```
+
+### Enable & Start mongod service
+```bash
+sudo systemctl enable mongod
+sudo systemctl start mongod
+```
+
+# Configuration
+### Edit file
+```bash
+sudo nano /etc/hosts
+```
+
+Example hosts file: MongoDB hosts
+```bash
+172.31.26.40 mongodb-1
+172.31.24.34 mongodb-2
+172.31.20.224 mongodb-3
+```
+
+
+
