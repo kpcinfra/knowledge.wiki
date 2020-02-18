@@ -1,5 +1,5 @@
 # Prepare VM
-1. Create instance 1 unit (Ubuntu 18.04 TLS)
+1. Create instance 1 unit (Ubuntu 18.04 TLS): mongodb-1
 2. Allow firewall for access
 3. add second disk 500GB
 
@@ -119,4 +119,34 @@ replication:
 ```
 
 ### Restart service
-> sudo systemctl restart mongod
+```bash
+sudo systemctl restart mongod
+```
+
+# Create new instance: mongodb-2
+1. Snapshot mongodb-1
+2. Create instance by snapshot of mongodb-1
+3. Add second disk 500GB
+
+### Mount secondary disk to MongoDB data directory
+```bash
+lsblk
+sudo file -s /dev/sdb
+sudo mkfs -t xfs /dev/sdb
+sudo mkdir -p /var/lib/mongodb
+echo "/dev/sdb /var/lib/mongodb  xfs defaults,noatime  0 0" | sudo tee -a /etc/fstab
+sudo mount -a
+```
+
+### Change owner for MongoDB data directory
+```bash
+sudo chown mongodb:mongodb -R /var/lib/mongodb
+sudo chown mongodb:mongodb -R /etc/mongodb
+sudo chmod 400 /etc/mongodb/keyfile
+```
+
+### Enable & Start mongod service
+```bash
+sudo systemctl enable mongod
+sudo systemctl start mongod
+```
