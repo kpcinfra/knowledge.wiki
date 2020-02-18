@@ -128,6 +128,12 @@ sudo systemctl restart mongod
 2. Create instance by snapshot of mongodb-1
 3. Add second disk 500GB
 
+Remark: SSH can't running
+Go to instance and checkbox
+- Enable connecting to serial ports
+- Turn on display device
+and connect to serial console port 1 (console)
+
 ### Mount secondary disk to MongoDB data directory
 ```bash
 lsblk
@@ -155,8 +161,6 @@ sudo systemctl start mongod
 Test with Telnet
 ```bash
 telnet <ip_mongo-2> 27017
-```
-```bash
 mongo
 ```
 
