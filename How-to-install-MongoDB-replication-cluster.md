@@ -152,6 +152,10 @@ sudo systemctl start mongod
 ```
 
 ### Go to mongodb-1
+Test with Telnet
+```bash
+telnet <ip_mongo-2> 27017
+```
 ```bash
 mongo
 ```
@@ -175,3 +179,4 @@ db.createUser(
   }
 )
 ```
+
