@@ -3,13 +3,23 @@
 2. Allow firewall for access
 3. add second disk 500GB
 
-Command: check disk
-
-```bash
-lsblk
-```
 # Pre-install MongoDB
 ### Import the public key used by the package management system
 ```bash
 wget -qO - https://www.mongodb.org/static/pgp/server-4.2.asc | sudo apt-key add –
+```
+
+### Create a list file for MongoDB
+```bash
+echo "deb [ arch=amd64 ] https://repo.mongodb.org/apt/ubuntu bionic/mongodb-org/4.2 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.2.list
+```
+
+### Mount secondary disk to MongoDB data directory
+```bash
+lsblk
+sudo file -s /dev/sdb
+sudo mkfs -t xfs /dev/sdb
+sudo mkdir -p /var/lib/mongodb
+echo "/dev/sdb /var/lib/mongodb  xfs defaults,noatime  0 0" | sudo tee -a /etc/fstab
+sudo mount -a
 ```
