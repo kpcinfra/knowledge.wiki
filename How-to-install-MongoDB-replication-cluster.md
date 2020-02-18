@@ -161,7 +161,7 @@ sudo systemctl start mongod
 ### Go to mongodb-1
 Test with Telnet
 ```bash
-telnet <ip_mongo-2> 27017
+telnet ip_mongo-2 27017
 mongo
 ```
 
@@ -169,7 +169,7 @@ mongo
 ```bash
 rs.initiate({
    _id : "rs0",
-   members: [ { _id : 0, host : "<your_ipaddress_mongodb-1>:27017" } ]
+   members: [ { _id : 0, host : "your_ipaddress_mongodb-1:27017" } ]
 })
 ```
 
@@ -179,9 +179,28 @@ use admin
 db.createUser(
   {
     user: "admin",
-    pwd: "<your_password>",
+    pwd: "your_password",
     roles: [ { role: "root", db: "admin" } ]
   }
 )
 ```
 
+```bash
+db.createUser(
+  {
+    user: "user1",
+    pwd: "your_password",
+    roles: [ { role: "readWrite", db: "example-db" } ]
+  }
+)
+```
+
+### Add member
+```bash
+rs.add("ipaddress_mongo-2")
+rs.add("ipaddress_mongo-3")
+```
+
+```bash
+mongo -u admin
+```
