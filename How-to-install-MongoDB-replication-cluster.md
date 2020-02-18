@@ -129,6 +129,7 @@ sudo systemctl restart mongod
 3. Add second disk 500GB
 
 Remark: SSH can't running
+
 Go to instance and checkbox
 - Enable connecting to serial ports
 - Turn on display device
