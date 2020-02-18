@@ -37,3 +37,15 @@ sudo systemctl start ntp
 ```bash
 sudo sed -i 's/enabled=1/enabled=0/g' /etc/default/apport
 ```
+
+### Increase OS Limits
+```bash
+sudo nano /etc/security/limits.conf
+```
+Add line in below
+```bash
+soft nofile 64000
+hard nofile 64000
+soft nproc 32000
+hard nproc 32000
+```
