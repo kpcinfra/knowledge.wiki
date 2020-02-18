@@ -1,7 +1,7 @@
 # Prepare VM
 1. Create instance 1 unit (Ubuntu 18.04 TLS): mongodb-1
 2. Allow firewall for access
-3. add second disk 500GB
+3. Add second disk 500GB
 
 # Pre-install MongoDB
 ### Import the public key used by the package management system
@@ -160,7 +160,7 @@ mongo
 ```bash
 rs.initiate({
    _id : "rs0",
-   members: [ { _id : 0, host : "<ipaddress-mongodb-1>:27017" } ]
+   members: [ { _id : 0, host : "<your_ipaddress_mongodb-1>:27017" } ]
 })
 ```
 
@@ -170,7 +170,7 @@ use admin
 db.createUser(
   {
     user: "admin",
-    pwd: "kpc2018",
+    pwd: "<your_password>",
     roles: [ { role: "root", db: "admin" } ]
   }
 )
