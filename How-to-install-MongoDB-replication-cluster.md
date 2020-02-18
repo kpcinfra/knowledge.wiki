@@ -89,5 +89,33 @@ Example hosts file: MongoDB hosts
 172.31.20.224 mongodb-3
 ```
 
+### Generate keyfile for internal authentication
+```bash
+sudo mkdir -p /etc/mongodb
+sudo openssl rand -base64 512 > /etc/mongodb/keyfile
+sudo chown mongodb:mongodb -R /etc/mongodb
+sudo chmod 400 /etc/mongodb/keyfile
+```
+
+### Edit mongodb configuration file
+```bash
+sudo nano /etc/mongod.conf
+```
+Config in below
+```bash
+# ...snipped...
+# network interfaces
+net:
+  port: 27017
+  bindIp: 0.0.0.0
+
+security:
+  keyFile: "/etc/mongodb/keyfile"
+  authorization: "enabled"
+
+replication:
+  replSetName: "rs0"
+# ...snipped...
+```
 
 
