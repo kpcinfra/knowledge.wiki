@@ -160,7 +160,7 @@ mongo
 ```bash
 rs.initiate({
    _id : "rs0",
-   members: [ { _id : 0, host : "10.20.0.17:27017" } ]
+   members: [ { _id : 0, host : "<ipaddress-mongodb-1>:27017" } ]
 })
 ```
 
