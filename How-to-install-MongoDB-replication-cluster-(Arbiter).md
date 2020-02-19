@@ -308,3 +308,15 @@ Copy keyfile from mongodb-1
 ```bash
 sudo systemctl restart mongod
 ```
+
+### Go to mongodb-arbiter
+Test with Telnet
+```bash
+telnet ip_mongo-arbiter 27017
+```
+
+### Add member
+```bash
+mongo -u admin
+rs.addArb("ipaddress_mongo-arbiter:27017")
+```
