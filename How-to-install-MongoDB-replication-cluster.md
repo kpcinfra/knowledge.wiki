@@ -197,10 +197,11 @@ db.createUser(
 
 ### Add member
 ```bash
-rs.add("ipaddress_mongo-2")
-rs.add("ipaddress_mongo-3")
-```
-
-```bash
 mongo -u admin
 ```
+```bash
+rs.add("ipaddress_mongo-2:27017")
+rs.add("ipaddress_mongo-3:27017")
+rs.addArb("ipaddress_mongo-arbiter:27017")
+```
+
