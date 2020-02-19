@@ -158,7 +158,7 @@ sudo systemctl enable mongod
 sudo systemctl start mongod
 ```
 
-### Go to mongodb-1
+# Switch to mongodb-1
 Test with Telnet
 ```bash
 telnet ip_mongo-2 27017
