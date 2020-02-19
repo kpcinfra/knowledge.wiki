@@ -205,7 +205,7 @@ rs.addArb("ipaddress_mongo-arbiter:27017")
 ```
 
 # Create new instance: mongodb-arbiter
-1. Create instance 1 unit (Ubuntu 18.04 TLS): mongodb-1
+1. Create instance 1 unit (Ubuntu 18.04 TLS): mongodb-arbiter
 ### Import the public key used by the package management system
 ```bash
 wget -qO - https://www.mongodb.org/static/pgp/server-4.2.asc | sudo apt-key add -
