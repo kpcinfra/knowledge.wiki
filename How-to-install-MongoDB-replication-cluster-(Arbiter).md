@@ -201,7 +201,110 @@ mongo -u admin
 ```
 ```bash
 rs.add("ipaddress_mongo-2:27017")
-rs.add("ipaddress_mongo-3:27017")
 rs.addArb("ipaddress_mongo-arbiter:27017")
 ```
 
+# Create new instance: mongodb-arbiter
+# Pre-install MongoDB
+### Import the public key used by the package management system
+```bash
+wget -qO - https://www.mongodb.org/static/pgp/server-4.2.asc | sudo apt-key add -
+```
+
+### Create a list file for MongoDB
+```bash
+echo "deb [ arch=amd64 ] https://repo.mongodb.org/apt/ubuntu bionic/mongodb-org/4.2 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.2.list
+```
+
+### Sync time by NTP
+```bash
+sudo apt-get update -y
+sudo apt install ntp
+sudo systemctl enable ntp
+sudo systemctl start ntp
+```
+
+## Optimization
+### Turn off “Core dump”
+```bash
+sudo sed -i 's/enabled=1/enabled=0/g' /etc/default/apport
+```
+
+### Increase OS Limits
+```bash
+sudo nano /etc/security/limits.conf
+```
+Add line in below
+```bash
+soft nofile 64000
+hard nofile 64000
+soft nproc 32000
+hard nproc 32000
+```
+
+### Disable Transparent Huge Pages
+```bash
+#sudo apt install sysfsutils
+#echo "kernel/mm/transparent_hugepage/enabled = never" | sudo tee -a /etc/sysfs.conf
+#echo "kernel/mm/transparent_hugepage/defrag = never" | sudo tee -a /etc/sysfs.conf
+```
+Reboot your machine
+
+# Installation MongoDB
+### Update and Install software
+```bash
+sudo apt update -y
+sudo apt install -y mongodb-org
+```
+
+### Change owner for MongoDB data directory
+```bash
+sudo chown mongodb:mongodb -R /var/lib/mongodb
+```
+
+### Enable & Start mongod service
+```bash
+sudo systemctl enable mongod
+sudo systemctl start mongod
+```
+
+# Configuration
+### Edit file
+```bash
+sudo nano /etc/hosts
+```
+
+Example hosts file: MongoDB hosts
+```bash
+172.31.26.40 mongodb-1
+172.31.24.34 mongodb-2
+172.31.20.224 mongodb-3
+```
+
+### Generate keyfile for internal authentication
+```bash
+sudo mkdir -p /etc/mongodb
+sudo openssl rand -base64 512 > /etc/mongodb/keyfile
+sudo chown mongodb:mongodb -R /etc/mongodb
+sudo chmod 400 /etc/mongodb/keyfile
+```
+
+### Edit keyfile configuration file
+Copy all config from mongodb-1
+```bash
+sudo nano /etc/mongodb/keyfile
+```
+
+### Edit mongodb configuration file
+Copy all config from mongodb-1
+```bash
+sudo nano /etc/mongod.conf
+```
+
+Copy keyfile from mongodb-1
+
+
+### Restart service
+```bash
+sudo systemctl restart mongod
+```
